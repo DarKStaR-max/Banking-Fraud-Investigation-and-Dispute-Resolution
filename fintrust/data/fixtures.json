@@ -1,0 +1,327 @@
+{
+  "_notice": "SYNTHETIC TRAINING DATA ONLY - FinTrust Bank capstone. No real customers, cards or accounts.",
+  "customers": {
+    "CUST-1024": {
+      "customer_id": "CUST-1024",
+      "display_name": "Synthetic Customer A",
+      "home_city": "Bengaluru",
+      "segment": "RETAIL",
+      "kyc_status": "VERIFIED",
+      "registered_device_ids": ["DEV-11A"],
+      "source_id": "SRC-CRM-CUST-1024"
+    },
+    "CUST-2048": {
+      "customer_id": "CUST-2048",
+      "display_name": "Synthetic Customer B",
+      "home_city": "Pune",
+      "segment": "RETAIL",
+      "kyc_status": "VERIFIED",
+      "registered_device_ids": ["DEV-21B"],
+      "source_id": "SRC-CRM-CUST-2048"
+    },
+    "CUST-3072": {
+      "customer_id": "CUST-3072",
+      "display_name": "Synthetic Customer C",
+      "home_city": "Chennai",
+      "segment": "PREMIER",
+      "kyc_status": "VERIFIED",
+      "registered_device_ids": ["DEV-31C"],
+      "source_id": "SRC-CRM-CUST-3072"
+    }
+  },
+  "transactions": {
+    "TXN-98765": {
+      "transaction_id": "TXN-98765",
+      "customer_id": "CUST-1024",
+      "amount": 45000.0,
+      "currency": "INR",
+      "channel": "CARD_ONLINE",
+      "card_present": false,
+      "card_last4": "4821",
+      "merchant": "UrbanKart Electronics",
+      "merchant_id": "MER-55210",
+      "merchant_category": "ELECTRONICS",
+      "beneficiary": null,
+      "timestamp": "2026-11-28T22:41:00+05:30",
+      "status": "SETTLED",
+      "location_city": "Mumbai",
+      "ip_city": "Mumbai",
+      "device_id": "DEV-77X",
+      "auth_event_id": "AUTH-5531",
+      "source_id": "SRC-CORE-TXN-98765"
+    },
+    "TXN-10001": {
+      "transaction_id": "TXN-10001",
+      "customer_id": "CUST-1024",
+      "amount": 820.0,
+      "currency": "INR",
+      "channel": "CARD_POS",
+      "card_present": true,
+      "card_last4": "4821",
+      "merchant": "Namma Cafe",
+      "merchant_id": "MER-10021",
+      "merchant_category": "RESTAURANT",
+      "beneficiary": null,
+      "timestamp": "2026-11-28T19:05:00+05:30",
+      "status": "SETTLED",
+      "location_city": "Bengaluru",
+      "ip_city": null,
+      "device_id": null,
+      "auth_event_id": "AUTH-5520",
+      "source_id": "SRC-CORE-TXN-10001"
+    },
+    "TXN-55501": {
+      "transaction_id": "TXN-55501",
+      "customer_id": "CUST-2048",
+      "amount": 2499.0,
+      "currency": "INR",
+      "channel": "CARD_ONLINE",
+      "card_present": false,
+      "card_last4": "9034",
+      "merchant": "StreamFlix Subscriptions",
+      "merchant_id": "MER-77801",
+      "merchant_category": "DIGITAL_SERVICES",
+      "beneficiary": null,
+      "timestamp": "2026-12-02T10:14:05+05:30",
+      "status": "SETTLED",
+      "location_city": "Pune",
+      "ip_city": "Pune",
+      "device_id": "DEV-21B",
+      "auth_event_id": "AUTH-5550",
+      "source_id": "SRC-CORE-TXN-55501"
+    },
+    "TXN-55502": {
+      "transaction_id": "TXN-55502",
+      "customer_id": "CUST-2048",
+      "amount": 2499.0,
+      "currency": "INR",
+      "channel": "CARD_ONLINE",
+      "card_present": false,
+      "card_last4": "9034",
+      "merchant": "StreamFlix Subscriptions",
+      "merchant_id": "MER-77801",
+      "merchant_category": "DIGITAL_SERVICES",
+      "beneficiary": null,
+      "timestamp": "2026-12-02T10:15:41+05:30",
+      "status": "SETTLED",
+      "location_city": "Pune",
+      "ip_city": "Pune",
+      "device_id": "DEV-21B",
+      "auth_event_id": "AUTH-5551",
+      "source_id": "SRC-CORE-TXN-55502"
+    },
+    "TXN-77001": {
+      "transaction_id": "TXN-77001",
+      "customer_id": "CUST-3072",
+      "amount": 120000.0,
+      "currency": "INR",
+      "channel": "DIGITAL_TRANSFER",
+      "card_present": false,
+      "card_last4": null,
+      "merchant": null,
+      "merchant_id": null,
+      "merchant_category": null,
+      "beneficiary": {
+        "beneficiary_id": "BEN-9001",
+        "name": "Synthetic Payee X",
+        "bank": "Synthetic Cooperative Bank",
+        "added_at": "2026-12-05T15:02:00+05:30",
+        "is_new": true
+      },
+      "timestamp": "2026-12-05T15:17:30+05:30",
+      "status": "COMPLETED",
+      "location_city": "Chennai",
+      "ip_city": "Chennai",
+      "device_id": "DEV-31C",
+      "auth_event_id": "AUTH-7701",
+      "source_id": "SRC-CORE-TXN-77001"
+    }
+  },
+  "devices": {
+    "DEV-77X": {
+      "device_id": "DEV-77X",
+      "customer_id": "CUST-1024",
+      "recognized": false,
+      "first_seen": "2026-11-28T22:30:12+05:30",
+      "platform": "Android 15 / Chrome",
+      "last_ip_city": "Mumbai",
+      "source_id": "SRC-DEVICE-DEV-77X"
+    },
+    "DEV-11A": {
+      "device_id": "DEV-11A",
+      "customer_id": "CUST-1024",
+      "recognized": true,
+      "first_seen": "2024-03-11T09:12:00+05:30",
+      "platform": "iOS 19 / FinTrust App",
+      "last_ip_city": "Bengaluru",
+      "source_id": "SRC-DEVICE-DEV-11A"
+    },
+    "DEV-21B": {
+      "device_id": "DEV-21B",
+      "customer_id": "CUST-2048",
+      "recognized": true,
+      "first_seen": "2023-07-19T18:40:00+05:30",
+      "platform": "Windows 12 / Edge",
+      "last_ip_city": "Pune",
+      "source_id": "SRC-DEVICE-DEV-21B"
+    },
+    "DEV-31C": {
+      "device_id": "DEV-31C",
+      "customer_id": "CUST-3072",
+      "recognized": true,
+      "first_seen": "2022-01-04T08:00:00+05:30",
+      "platform": "Android 15 / FinTrust App",
+      "last_ip_city": "Chennai",
+      "source_id": "SRC-DEVICE-DEV-31C"
+    }
+  },
+  "auth_events": {
+    "AUTH-5531": {
+      "auth_event_id": "AUTH-5531",
+      "transaction_id": "TXN-98765",
+      "method": "3DS_OTP",
+      "status": "PENDING_ISSUER_CONFIRMATION",
+      "confirmed": null,
+      "timestamp": "2026-11-28T22:40:41+05:30",
+      "source_id": "SRC-AUTH-5531"
+    },
+    "AUTH-5520": {
+      "auth_event_id": "AUTH-5520",
+      "transaction_id": "TXN-10001",
+      "method": "CHIP_PIN",
+      "status": "VERIFIED",
+      "confirmed": true,
+      "timestamp": "2026-11-28T19:05:00+05:30",
+      "source_id": "SRC-AUTH-5520"
+    },
+    "AUTH-5550": {
+      "auth_event_id": "AUTH-5550",
+      "transaction_id": "TXN-55501",
+      "method": "3DS_OTP",
+      "status": "VERIFIED",
+      "confirmed": true,
+      "timestamp": "2026-12-02T10:13:58+05:30",
+      "source_id": "SRC-AUTH-5550"
+    },
+    "AUTH-5551": {
+      "auth_event_id": "AUTH-5551",
+      "transaction_id": "TXN-55502",
+      "method": "TOKENISED_RETRY",
+      "status": "VERIFIED",
+      "confirmed": true,
+      "timestamp": "2026-12-02T10:15:40+05:30",
+      "source_id": "SRC-AUTH-5551"
+    },
+    "AUTH-7701": {
+      "auth_event_id": "AUTH-7701",
+      "transaction_id": "TXN-77001",
+      "method": "UPI_PIN_AND_OTP",
+      "status": "VERIFIED",
+      "confirmed": true,
+      "timestamp": "2026-12-05T15:17:20+05:30",
+      "source_id": "SRC-AUTH-7701"
+    }
+  },
+  "login_events": {
+    "CUST-1024": [
+      {
+        "login_event_id": "LGN-88120",
+        "timestamp": "2026-11-28T22:30:12+05:30",
+        "device_id": "DEV-77X",
+        "city": "Mumbai",
+        "result": "SUCCESS_PASSWORD_ONLY",
+        "source_id": "SRC-LOGIN-LGN-88120"
+      },
+      {
+        "login_event_id": "LGN-88101",
+        "timestamp": "2026-11-28T18:55:00+05:30",
+        "device_id": "DEV-11A",
+        "city": "Bengaluru",
+        "result": "SUCCESS_BIOMETRIC",
+        "source_id": "SRC-LOGIN-LGN-88101"
+      }
+    ],
+    "CUST-2048": [
+      {
+        "login_event_id": "LGN-90110",
+        "timestamp": "2026-12-02T10:12:00+05:30",
+        "device_id": "DEV-21B",
+        "city": "Pune",
+        "result": "SUCCESS_OTP",
+        "source_id": "SRC-LOGIN-LGN-90110"
+      }
+    ],
+    "CUST-3072": [
+      {
+        "login_event_id": "LGN-93001",
+        "timestamp": "2026-12-05T14:58:00+05:30",
+        "device_id": "DEV-31C",
+        "city": "Chennai",
+        "result": "SUCCESS_BIOMETRIC",
+        "source_id": "SRC-LOGIN-LGN-93001"
+      }
+    ]
+  },
+  "dispute_history": {
+    "CUST-1024": [],
+    "CUST-2048": [],
+    "CUST-3072": [
+      {
+        "dispute_id": "DSP-2025-118",
+        "opened_at": "2025-08-14",
+        "allegation": "DUPLICATE",
+        "outcome": "RESOLVED_MERCHANT_REFUND",
+        "source_id": "SRC-DISPUTE-DSP-2025-118"
+      }
+    ]
+  },
+  "customer_confirmations": {
+    "CUST-1024": [
+      {
+        "confirmation_id": "CNF-4410",
+        "timestamp": "2026-11-29T09:20:00+05:30",
+        "channel": "IVR_VERIFIED_CALLBACK",
+        "statement": "Customer confirmed physical card remains in their possession.",
+        "verified": true,
+        "source_id": "SRC-CNF-4410"
+      }
+    ],
+    "CUST-2048": [],
+    "CUST-3072": [
+      {
+        "confirmation_id": "CNF-5120",
+        "timestamp": "2026-12-05T16:05:00+05:30",
+        "channel": "BRANCH_VERIFIED",
+        "statement": "Customer stated an unknown caller requested an OTP shortly before the transfer.",
+        "verified": true,
+        "source_id": "SRC-CNF-5120"
+      }
+    ]
+  },
+  "reference_cases": [
+    {
+      "case_id": "BFS-FRD-1001",
+      "customer_id": "CUST-1024",
+      "transaction_id": "TXN-98765",
+      "allegation_type": "UNAUTHORIZED",
+      "reported_location": "Bengaluru",
+      "complaint_text": "I did not make this online card payment of Rs 45,000 to UrbanKart Electronics on 28 November. I was at home in Bengaluru the whole evening and my card is with me. I don't recognise the device used and I never received or entered any OTP."
+    },
+    {
+      "case_id": "BFS-FRD-1002",
+      "customer_id": "CUST-2048",
+      "transaction_id": "TXN-55502",
+      "allegation_type": "DUPLICATE",
+      "reported_location": "Pune",
+      "complaint_text": "I was charged twice for my StreamFlix subscription of INR 2,499 on 2 December. I only paid once; the second charge is a duplicate."
+    },
+    {
+      "case_id": "BFS-FRD-1003",
+      "customer_id": "CUST-3072",
+      "transaction_id": "TXN-77001",
+      "allegation_type": "SUSPICIOUS",
+      "reported_location": "Chennai",
+      "complaint_text": "A caller claiming to be from the bank asked me for an OTP and soon after Rs 1,20,000 was transferred to a payee I do not know. This transfer looks suspicious and I want it investigated."
+    }
+  ]
+}

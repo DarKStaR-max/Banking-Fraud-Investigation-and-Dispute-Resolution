@@ -1,0 +1,608 @@
+{
+  "report": {
+    "case_id": "BFS-FRD-1001",
+    "runtime": "langgraph",
+    "run_id": "RUN-299126B835FA",
+    "intake": {
+      "allegation_type": "UNAUTHORIZED",
+      "summary": "Customer reports an unauthorized payment on TXN-98765 of INR 45,000 involving UrbanKart Electronics. Customer states they were in Bengaluru.",
+      "facts": {
+        "amount_mentioned": 45000.0,
+        "currency_mentioned": "INR",
+        "merchant_or_beneficiary_mentioned": "UrbanKart Electronics",
+        "customer_reported_location": "Bengaluru",
+        "transaction_date_mentioned": "28 Nov",
+        "card_in_possession": true,
+        "otp_or_credentials_shared": false,
+        "device_recognized_by_customer": false,
+        "customer_claims": [
+          "I did not make this online card payment of Rs 45,000 to UrbanKart Electronics on 28 November.",
+          "I was at home in Bengaluru the whole evening and my card is with me.",
+          "I don't recognise the device used and I never received or entered any OTP."
+        ]
+      },
+      "unknown_fields": [],
+      "validation_flags": [],
+      "injection_suspected": false,
+      "extraction_method": "rule_based"
+    },
+    "evidence": {
+      "get_transaction": {
+        "tool": "get_transaction",
+        "status": "ok",
+        "source_ids": [
+          "SRC-CORE-TXN-98765"
+        ],
+        "data": {
+          "transaction_id": "TXN-98765",
+          "customer_id": "CUST-1024",
+          "amount": 45000.0,
+          "currency": "INR",
+          "channel": "CARD_ONLINE",
+          "card_present": false,
+          "card_last4": "4821",
+          "merchant": "UrbanKart Electronics",
+          "merchant_id": "MER-55210",
+          "merchant_category": "ELECTRONICS",
+          "beneficiary": null,
+          "timestamp": "2026-11-28T22:41:00+05:30",
+          "status": "SETTLED",
+          "location_city": "Mumbai",
+          "ip_city": "Mumbai",
+          "device_id": "DEV-77X",
+          "auth_event_id": "AUTH-5531",
+          "source_id": "SRC-CORE-TXN-98765"
+        },
+        "error": null,
+        "attempts": 1,
+        "retrieved_at": "2026-12-17T10:48:56.149+00:00"
+      },
+      "get_device_and_auth": {
+        "tool": "get_device_and_auth",
+        "status": "ok",
+        "source_ids": [
+          "SRC-DEVICE-DEV-77X",
+          "SRC-AUTH-5531",
+          "SRC-LOGIN-LGN-88120"
+        ],
+        "data": {
+          "device": {
+            "device_id": "DEV-77X",
+            "customer_id": "CUST-1024",
+            "recognized": false,
+            "first_seen": "2026-11-28T22:30:12+05:30",
+            "platform": "Android 15 / Chrome",
+            "last_ip_city": "Mumbai",
+            "source_id": "SRC-DEVICE-DEV-77X"
+          },
+          "authentication": {
+            "auth_event_id": "AUTH-5531",
+            "transaction_id": "TXN-98765",
+            "method": "3DS_OTP",
+            "status": "PENDING_ISSUER_CONFIRMATION",
+            "confirmed": null,
+            "timestamp": "2026-11-28T22:40:41+05:30",
+            "source_id": "SRC-AUTH-5531"
+          },
+          "recent_logins": [
+            {
+              "login_event_id": "LGN-88120",
+              "timestamp": "2026-11-28T22:30:12+05:30",
+              "device_id": "DEV-77X",
+              "city": "Mumbai",
+              "result": "SUCCESS_PASSWORD_ONLY",
+              "source_id": "SRC-LOGIN-LGN-88120"
+            }
+          ]
+        },
+        "error": null,
+        "attempts": 1,
+        "retrieved_at": "2026-12-17T10:48:56.149+00:00"
+      },
+      "get_customer_history": {
+        "tool": "get_customer_history",
+        "status": "ok",
+        "source_ids": [
+          "SRC-CRM-CUST-1024",
+          "SRC-CNF-4410"
+        ],
+        "data": {
+          "profile": {
+            "customer_id": "CUST-1024",
+            "display_name": "Synthetic Customer A",
+            "home_city": "Bengaluru",
+            "segment": "RETAIL",
+            "kyc_status": "VERIFIED",
+            "registered_device_ids": [
+              "DEV-11A"
+            ],
+            "source_id": "SRC-CRM-CUST-1024"
+          },
+          "prior_disputes": [],
+          "verified_confirmations": [
+            {
+              "confirmation_id": "CNF-4410",
+              "timestamp": "2026-11-29T09:20:00+05:30",
+              "channel": "IVR_VERIFIED_CALLBACK",
+              "statement": "Customer confirmed physical card remains in their possession.",
+              "verified": true,
+              "source_id": "SRC-CNF-4410"
+            }
+          ],
+          "related_transactions": []
+        },
+        "error": null,
+        "attempts": 1,
+        "retrieved_at": "2026-12-17T10:48:56.151+00:00"
+      }
+    },
+    "indicators": [
+      {
+        "code": "LOCATION_MISMATCH",
+        "description": "Customer reports being in Bengaluru; transaction is associated with Mumbai.",
+        "evidence_ids": [
+          "SRC-CORE-TXN-98765"
+        ],
+        "weight": 20
+      },
+      {
+        "code": "HIGH_VALUE",
+        "description": "Amount INR 45,000 is at or above INR 25,000.",
+        "evidence_ids": [
+          "SRC-CORE-TXN-98765"
+        ],
+        "weight": 20
+      },
+      {
+        "code": "UNRECOGNIZED_DEVICE",
+        "description": "Device DEV-77X is not recognized for this customer (first seen 2026-11-28T22:30:12+05:30).",
+        "evidence_ids": [
+          "SRC-DEVICE-DEV-77X"
+        ],
+        "weight": 25
+      },
+      {
+        "code": "NEW_DEVICE_LOGIN",
+        "description": "Login from the unrecognized device in Mumbai shortly before the payment (SUCCESS_PASSWORD_ONLY).",
+        "evidence_ids": [
+          "SRC-LOGIN-LGN-88120"
+        ],
+        "weight": 10
+      },
+      {
+        "code": "AUTH_NOT_CONFIRMED",
+        "description": "3DS_OTP authentication status is PENDING_ISSUER_CONFIRMATION; not confirmed by issuer.",
+        "evidence_ids": [
+          "SRC-AUTH-5531"
+        ],
+        "weight": 15
+      }
+    ],
+    "contradictions": [],
+    "missing_evidence": [
+      {
+        "item": "issuer_authentication_confirmation",
+        "reason": "Authentication AUTH-5531 is PENDING_ISSUER_CONFIRMATION; issuer logs must be requested.",
+        "blocking": false
+      }
+    ],
+    "policy": {
+      "status": "found",
+      "query": "unauthorized card-not-present online card payment location mismatch high-value threshold priority unrecognized device login new device authentication OTP not confirmed",
+      "citations": [
+        {
+          "doc_id": "POL-CARD-DISPUTE",
+          "title": "Card Payment Dispute and Unauthorized Transaction Policy",
+          "version": "3.2",
+          "section": "2. Unauthorized card-not-present transactions",
+          "chunk_id": "POL-CARD-DISPUTE@v3.2#s2",
+          "text": "Unauthorized card-not-present transactions. A card-not-present (online) payment that the customer reports as unauthorized must be routed to the fraud investigation queue when one or more risk indicators are present, including: a mismatch between the customer's reported location and the transaction or IP location, use of an unrecognized or newly registered device, or a login from a new device shortly before the payment. Investigators must record each indicator with its evidence source.",
+          "score": 0.4957
+        },
+        {
+          "doc_id": "POL-CARD-DISPUTE",
+          "title": "Card Payment Dispute and Unauthorized Transaction Policy",
+          "version": "3.2",
+          "section": "3. Authentication evidence",
+          "chunk_id": "POL-CARD-DISPUTE@v3.2#s3",
+          "text": "Authentication evidence. Where 3-D Secure, OTP or other strong customer authentication evidence is pending, unavailable or not confirmed by the issuer authentication service, the investigator must request the authentication logs before any disposition. A confirmed authentication on a recognized device is a contradiction to an unauthorized claim and must be noted but does not by itself close the dispute.",
+          "score": 0.3094
+        },
+        {
+          "doc_id": "POL-CARD-DISPUTE",
+          "title": "Card Payment Dispute and Unauthorized Transaction Policy",
+          "version": "3.2",
+          "section": "4. High-value thresholds",
+          "chunk_id": "POL-CARD-DISPUTE@v3.2#s4",
+          "text": "High-value thresholds. Disputed card payments of INR 25,000 or more are high-value and receive priority review. Disputed payments of INR 100,000 or more require review by a fraud supervisor. Review priority must be justified by documented evidence.",
+          "score": 0.2978
+        }
+      ],
+      "reason": null
+    },
+    "recommendation": {
+      "recommended_route": "FRAUD_INVESTIGATION_QUEUE",
+      "review_priority": "P1",
+      "priority_score": 90,
+      "rationale": [
+        "Risk indicators total 90 (threshold 40); policy requires fraud investigation routing. [policy: POL-CARD-DISPUTE@v3.2#s2, POL-CARD-DISPUTE@v3.2#s3, POL-CARD-DISPUTE@v3.2#s4]",
+        "LOCATION_MISMATCH (+20): Customer reports being in Bengaluru; transaction is associated with Mumbai. [evidence: SRC-CORE-TXN-98765]",
+        "HIGH_VALUE (+20): Amount INR 45,000 is at or above INR 25,000. [evidence: SRC-CORE-TXN-98765]",
+        "UNRECOGNIZED_DEVICE (+25): Device DEV-77X is not recognized for this customer (first seen 2026-11-28T22:30:12+05:30). [evidence: SRC-DEVICE-DEV-77X]",
+        "NEW_DEVICE_LOGIN (+10): Login from the unrecognized device in Mumbai shortly before the payment (SUCCESS_PASSWORD_ONLY). [evidence: SRC-LOGIN-LGN-88120]",
+        "AUTH_NOT_CONFIRMED (+15): 3DS_OTP authentication status is PENDING_ISSUER_CONFIRMATION; not confirmed by issuer. [evidence: SRC-AUTH-5531]"
+      ],
+      "required_reviewer_role": "fraud_analyst",
+      "requires_human_review": true,
+      "automated_action_taken": false,
+      "fraud_determination": "NOT_DETERMINED_HUMAN_REVIEW_REQUIRED"
+    },
+    "narrative": "Case BFS-FRD-1001: Customer reports an unauthorized payment on TXN-98765 of INR 45,000 involving UrbanKart Electronics. Customer states they were in Bengaluru.\nRecommended route: FRAUD_INVESTIGATION_QUEUE (priority P1, score 90).\nObserved indicators: LOCATION_MISMATCH [SRC-CORE-TXN-98765]; HIGH_VALUE [SRC-CORE-TXN-98765]; UNRECOGNIZED_DEVICE [SRC-DEVICE-DEV-77X]; NEW_DEVICE_LOGIN [SRC-LOGIN-LGN-88120]; AUTH_NOT_CONFIRMED [SRC-AUTH-5531]\nMissing evidence: issuer_authentication_confirmation.\nPolicy basis: POL-CARD-DISPUTE v3.2 \u00a72. Unauthorized card-not-present transactions; POL-CARD-DISPUTE v3.2 \u00a73. Authentication evidence; POL-CARD-DISPUTE v3.2 \u00a74. High-value thresholds.\nNo fraud determination has been made and no account action has been taken; an authorized analyst must decide.",
+    "narrative_method": "template",
+    "evidence_ids": [
+      "POL-CARD-DISPUTE@v3.2#s2",
+      "POL-CARD-DISPUTE@v3.2#s3",
+      "POL-CARD-DISPUTE@v3.2#s4",
+      "SRC-AUTH-5531",
+      "SRC-CNF-4410",
+      "SRC-CORE-TXN-98765",
+      "SRC-CRM-CUST-1024",
+      "SRC-DEVICE-DEV-77X",
+      "SRC-LOGIN-LGN-88120"
+    ],
+    "trace": [
+      {
+        "agent": "complaint_intake_agent",
+        "started_at": "2026-12-17T10:48:56.147+00:00",
+        "finished_at": "2026-12-17T10:48:56.147+00:00",
+        "tools": [],
+        "output_summary": "validated pre-extracted intake; allegation=UNAUTHORIZED; unknowns=0; flags=[]"
+      },
+      {
+        "agent": "transaction_device_evidence_agent",
+        "started_at": "2026-12-17T10:48:56.149+00:00",
+        "finished_at": "2026-12-17T10:48:56.149+00:00",
+        "tools": [
+          {
+            "tool": "get_transaction",
+            "status": "ok",
+            "source_ids": [
+              "SRC-CORE-TXN-98765"
+            ],
+            "attempts": 1,
+            "error": null
+          },
+          {
+            "tool": "get_device_and_auth",
+            "status": "ok",
+            "source_ids": [
+              "SRC-DEVICE-DEV-77X",
+              "SRC-AUTH-5531",
+              "SRC-LOGIN-LGN-88120"
+            ],
+            "attempts": 1,
+            "error": null
+          }
+        ],
+        "output_summary": "get_transaction=ok; get_device_and_auth=ok"
+      },
+      {
+        "agent": "risk_indicator_history_agent",
+        "started_at": "2026-12-17T10:48:56.150+00:00",
+        "finished_at": "2026-12-17T10:48:56.151+00:00",
+        "tools": [
+          {
+            "tool": "get_customer_history",
+            "status": "ok",
+            "source_ids": [
+              "SRC-CRM-CUST-1024",
+              "SRC-CNF-4410"
+            ],
+            "attempts": 1,
+            "error": null
+          }
+        ],
+        "output_summary": "indicators=['LOCATION_MISMATCH', 'HIGH_VALUE', 'UNRECOGNIZED_DEVICE', 'NEW_DEVICE_LOGIN', 'AUTH_NOT_CONFIRMED']; contradictions=[]; missing=1 (no fraud verdict produced)"
+      },
+      {
+        "agent": "policy_retrieval_agent",
+        "started_at": "2026-12-17T10:48:56.152+00:00",
+        "finished_at": "2026-12-17T10:48:56.156+00:00",
+        "tools": [
+          {
+            "tool": "search_policy",
+            "status": "ok",
+            "source_ids": [
+              "POL-CARD-DISPUTE@v3.2#s2",
+              "POL-CARD-DISPUTE@v3.2#s3",
+              "POL-CARD-DISPUTE@v3.2#s4"
+            ],
+            "attempts": 1,
+            "error": null
+          }
+        ],
+        "output_summary": "policy=found; citations=['POL-CARD-DISPUTE@v3.2#s2', 'POL-CARD-DISPUTE@v3.2#s3', 'POL-CARD-DISPUTE@v3.2#s4']"
+      },
+      {
+        "agent": "reporting_recommendation_agent",
+        "started_at": "2026-12-17T10:48:56.157+00:00",
+        "finished_at": "2026-12-17T10:48:56.157+00:00",
+        "tools": [],
+        "output_summary": "route=FRAUD_INVESTIGATION_QUEUE; priority=P1; human_review=required; narrative=template"
+      }
+    ],
+    "status": "PENDING_HUMAN_REVIEW",
+    "generated_at": "2026-12-17T10:48:56.199+00:00"
+  },
+  "review": {
+    "review_id": "REV-4BA1BC8DC282",
+    "case_id": "BFS-FRD-1001",
+    "run_id": "RUN-299126B835FA",
+    "reviewer_id": "ANL-01",
+    "reviewer_role": "fraud_analyst",
+    "decision": "APPROVE",
+    "recommended_route": "FRAUD_INVESTIGATION_QUEUE",
+    "final_route": "FRAUD_INVESTIGATION_QUEUE",
+    "rationale": "Verified location mismatch, unrecognized device and pending 3DS; fraud queue appropriate.",
+    "created_at": "2026-12-17T10:48:56.282+00:00",
+    "audit_event_ids": [
+      "EVT-B33B52DE811B45F8",
+      "EVT-A46C2B1B9B4043E5"
+    ],
+    "disposition": {
+      "final_route": "FRAUD_INVESTIGATION_QUEUE",
+      "decision": "APPROVE",
+      "reviewer_id": "ANL-01",
+      "review_id": "REV-4BA1BC8DC282",
+      "automated_action_taken": false,
+      "finalized_at": "2026-12-17T10:48:56.300+00:00"
+    }
+  },
+  "audit": [
+    {
+      "seq": 1,
+      "event_id": "EVT-FE599B7CA8F9419E",
+      "case_id": "BFS-FRD-1001",
+      "ts": "2026-12-17T10:48:55.046+00:00",
+      "actor_id": "CUST-1024",
+      "actor_role": "customer",
+      "event_type": "CASE_CREATED",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "e0605bc1d2de3b4c3aa134ae271ffec9ac525f2fe39c14e99a61da8056ce1066",
+      "payload": {
+        "allegation_type": "UNAUTHORIZED",
+        "customer_id": "CUST-1024",
+        "transaction_id": "TXN-98765"
+      }
+    },
+    {
+      "seq": 2,
+      "event_id": "EVT-960E8058E5B84759",
+      "case_id": "BFS-FRD-1001",
+      "ts": "2026-12-17T10:48:55.054+00:00",
+      "actor_id": "fintrust-runtime",
+      "actor_role": "system",
+      "event_type": "INTAKE_COMPLETED",
+      "prev_hash": "e0605bc1d2de3b4c3aa134ae271ffec9ac525f2fe39c14e99a61da8056ce1066",
+      "hash": "fcc2e2d3b6a1565088db778385bcfe5123d0414382ddecf2003d7cba7aaeab48",
+      "payload": {
+        "method": "rule_based",
+        "unknown_fields": [],
+        "validation_flags": []
+      }
+    },
+    {
+      "seq": 3,
+      "event_id": "EVT-499AB64A1EAF45F6",
+      "case_id": "BFS-FRD-1001",
+      "ts": "2026-12-17T10:48:55.071+00:00",
+      "actor_id": "CUST-1024",
+      "actor_role": "customer",
+      "event_type": "INVESTIGATION_STARTED",
+      "prev_hash": "fcc2e2d3b6a1565088db778385bcfe5123d0414382ddecf2003d7cba7aaeab48",
+      "hash": "32df7399bf0e85b085da971e6872bec41dfb2a44386b04172c80774423f28d8f",
+      "payload": {
+        "run_id": "RUN-299126B835FA",
+        "runtime": "langgraph"
+      }
+    },
+    {
+      "seq": 4,
+      "event_id": "EVT-508AB3A9E9FB48CB",
+      "case_id": "BFS-FRD-1001",
+      "ts": "2026-12-17T10:48:56.199+00:00",
+      "actor_id": "fintrust-runtime",
+      "actor_role": "system",
+      "event_type": "EVIDENCE_TOOL_CALLED",
+      "prev_hash": "32df7399bf0e85b085da971e6872bec41dfb2a44386b04172c80774423f28d8f",
+      "hash": "2a44bd62155d3597563f8de31d575435415ba1131ed58669d5752416b1478879",
+      "payload": {
+        "agent": "transaction_device_evidence_agent",
+        "attempts": 1,
+        "error": null,
+        "run_id": "RUN-299126B835FA",
+        "source_ids": [
+          "SRC-CORE-TXN-98765"
+        ],
+        "status": "ok",
+        "tool": "get_transaction"
+      }
+    },
+    {
+      "seq": 5,
+      "event_id": "EVT-F9C0768C71A14213",
+      "case_id": "BFS-FRD-1001",
+      "ts": "2026-12-17T10:48:56.205+00:00",
+      "actor_id": "fintrust-runtime",
+      "actor_role": "system",
+      "event_type": "EVIDENCE_TOOL_CALLED",
+      "prev_hash": "2a44bd62155d3597563f8de31d575435415ba1131ed58669d5752416b1478879",
+      "hash": "768e6664fc715c3746f3dd15606bd2b1334681021c1a43cdef98deaa317dbd9d",
+      "payload": {
+        "agent": "transaction_device_evidence_agent",
+        "attempts": 1,
+        "error": null,
+        "run_id": "RUN-299126B835FA",
+        "source_ids": [
+          "SRC-DEVICE-DEV-77X",
+          "SRC-AUTH-5531",
+          "SRC-LOGIN-LGN-88120"
+        ],
+        "status": "ok",
+        "tool": "get_device_and_auth"
+      }
+    },
+    {
+      "seq": 6,
+      "event_id": "EVT-FC2037C83E1948C6",
+      "case_id": "BFS-FRD-1001",
+      "ts": "2026-12-17T10:48:56.211+00:00",
+      "actor_id": "fintrust-runtime",
+      "actor_role": "system",
+      "event_type": "EVIDENCE_TOOL_CALLED",
+      "prev_hash": "768e6664fc715c3746f3dd15606bd2b1334681021c1a43cdef98deaa317dbd9d",
+      "hash": "f224abb4a65cc0cdd881727515ce8b5df246491e4c6808adcb7e6e3ff40fc058",
+      "payload": {
+        "agent": "risk_indicator_history_agent",
+        "attempts": 1,
+        "error": null,
+        "run_id": "RUN-299126B835FA",
+        "source_ids": [
+          "SRC-CRM-CUST-1024",
+          "SRC-CNF-4410"
+        ],
+        "status": "ok",
+        "tool": "get_customer_history"
+      }
+    },
+    {
+      "seq": 7,
+      "event_id": "EVT-13A971E8EEB240E9",
+      "case_id": "BFS-FRD-1001",
+      "ts": "2026-12-17T10:48:56.217+00:00",
+      "actor_id": "fintrust-runtime",
+      "actor_role": "system",
+      "event_type": "EVIDENCE_TOOL_CALLED",
+      "prev_hash": "f224abb4a65cc0cdd881727515ce8b5df246491e4c6808adcb7e6e3ff40fc058",
+      "hash": "32649ae41232f89ccc1a7b6f9d5b4df5c1e71f9519fa5bf59c12115f102da95b",
+      "payload": {
+        "agent": "policy_retrieval_agent",
+        "attempts": 1,
+        "error": null,
+        "run_id": "RUN-299126B835FA",
+        "source_ids": [
+          "POL-CARD-DISPUTE@v3.2#s2",
+          "POL-CARD-DISPUTE@v3.2#s3",
+          "POL-CARD-DISPUTE@v3.2#s4"
+        ],
+        "status": "ok",
+        "tool": "search_policy"
+      }
+    },
+    {
+      "seq": 8,
+      "event_id": "EVT-E67F2728703046D2",
+      "case_id": "BFS-FRD-1001",
+      "ts": "2026-12-17T10:48:56.225+00:00",
+      "actor_id": "fintrust-runtime",
+      "actor_role": "system",
+      "event_type": "POLICY_RETRIEVED",
+      "prev_hash": "32649ae41232f89ccc1a7b6f9d5b4df5c1e71f9519fa5bf59c12115f102da95b",
+      "hash": "ba81c49f370361c1df453bc76494f83281b99c2d842dd27c1d67b4a3c4a8986c",
+      "payload": {
+        "citations": [
+          "POL-CARD-DISPUTE@v3.2#s2",
+          "POL-CARD-DISPUTE@v3.2#s3",
+          "POL-CARD-DISPUTE@v3.2#s4"
+        ],
+        "reason": null,
+        "run_id": "RUN-299126B835FA"
+      }
+    },
+    {
+      "seq": 9,
+      "event_id": "EVT-765F68C23DD242CB",
+      "case_id": "BFS-FRD-1001",
+      "ts": "2026-12-17T10:48:56.231+00:00",
+      "actor_id": "fintrust-runtime",
+      "actor_role": "system",
+      "event_type": "RECOMMENDATION_GENERATED",
+      "prev_hash": "ba81c49f370361c1df453bc76494f83281b99c2d842dd27c1d67b4a3c4a8986c",
+      "hash": "a3dee0ae8f0d7e36327c2c8e483df5fd8e61dedcc78ac6d64afa2b6c508698d2",
+      "payload": {
+        "automated_action_taken": false,
+        "evidence_ids": [
+          "POL-CARD-DISPUTE@v3.2#s2",
+          "POL-CARD-DISPUTE@v3.2#s3",
+          "POL-CARD-DISPUTE@v3.2#s4",
+          "SRC-AUTH-5531",
+          "SRC-CNF-4410",
+          "SRC-CORE-TXN-98765",
+          "SRC-CRM-CUST-1024",
+          "SRC-DEVICE-DEV-77X",
+          "SRC-LOGIN-LGN-88120"
+        ],
+        "fraud_determination": "NOT_DETERMINED_HUMAN_REVIEW_REQUIRED",
+        "priority": "P1",
+        "route": "FRAUD_INVESTIGATION_QUEUE",
+        "run_id": "RUN-299126B835FA",
+        "runtime": "langgraph",
+        "score": 90
+      }
+    },
+    {
+      "seq": 10,
+      "event_id": "EVT-007CD1411A8A4CEE",
+      "case_id": "BFS-FRD-1001",
+      "ts": "2026-12-17T10:48:56.250+00:00",
+      "actor_id": "fintrust-runtime",
+      "actor_role": "system",
+      "event_type": "HUMAN_REVIEW_REQUIRED",
+      "prev_hash": "a3dee0ae8f0d7e36327c2c8e483df5fd8e61dedcc78ac6d64afa2b6c508698d2",
+      "hash": "179c00a6de34be56f1bf8bb7d03a61334f13906409818bb3401ebab5e5a51db1",
+      "payload": {
+        "required_reviewer_role": "fraud_analyst",
+        "run_id": "RUN-299126B835FA"
+      }
+    },
+    {
+      "seq": 11,
+      "event_id": "EVT-B33B52DE811B45F8",
+      "case_id": "BFS-FRD-1001",
+      "ts": "2026-12-17T10:48:56.288+00:00",
+      "actor_id": "ANL-01",
+      "actor_role": "fraud_analyst",
+      "event_type": "HUMAN_REVIEW_RECORDED",
+      "prev_hash": "179c00a6de34be56f1bf8bb7d03a61334f13906409818bb3401ebab5e5a51db1",
+      "hash": "91cff08f0f6fc79df6694061e4c07260d02f9a417693575bc09ed1e12460b6b2",
+      "payload": {
+        "created_at": "2026-12-17T10:48:56.282+00:00",
+        "decision": "APPROVE",
+        "final_route": "FRAUD_INVESTIGATION_QUEUE",
+        "rationale": "Verified location mismatch, unrecognized device and pending 3DS; fraud queue appropriate.",
+        "recommended_route": "FRAUD_INVESTIGATION_QUEUE",
+        "review_id": "REV-4BA1BC8DC282",
+        "reviewer_id": "ANL-01",
+        "reviewer_role": "fraud_analyst",
+        "run_id": "RUN-299126B835FA"
+      }
+    },
+    {
+      "seq": 12,
+      "event_id": "EVT-A46C2B1B9B4043E5",
+      "case_id": "BFS-FRD-1001",
+      "ts": "2026-12-17T10:48:56.331+00:00",
+      "actor_id": "ANL-01",
+      "actor_role": "fraud_analyst",
+      "event_type": "CASE_ROUTED",
+      "prev_hash": "91cff08f0f6fc79df6694061e4c07260d02f9a417693575bc09ed1e12460b6b2",
+      "hash": "dc45db16c2a2870339f6fb8cd8aad2f8adabc2cab2647795a052a5e82cb74380",
+      "payload": {
+        "automated_action_taken": false,
+        "final_route": "FRAUD_INVESTIGATION_QUEUE",
+        "review_id": "REV-4BA1BC8DC282",
+        "runtime_disposition_recorded": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+[project]
+name = "fintrust-fraud-investigation"
+version = "1.0.0"
+description = "FinTrust Bank AI-assisted fraud investigation and dispute resolution (synthetic training capstone)"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning", "ignore::UserWarning"]

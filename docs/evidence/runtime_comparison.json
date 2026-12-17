@@ -1,0 +1,461 @@
+{
+  "unauthorized_reference": {
+    "stats": {
+      "langgraph": {
+        "runs": 3,
+        "valid_outputs": 3,
+        "failures": 0,
+        "gate_compliant": 3,
+        "p50_ms": 52.9,
+        "max_ms": 112.0,
+        "route": "FRAUD_INVESTIGATION_QUEUE",
+        "priority": "P1"
+      },
+      "adk": {
+        "runs": 3,
+        "valid_outputs": 3,
+        "failures": 0,
+        "gate_compliant": 3,
+        "p50_ms": 12.3,
+        "max_ms": 366.4,
+        "route": "FRAUD_INVESTIGATION_QUEUE",
+        "priority": "P1"
+      }
+    },
+    "parity": true,
+    "view": {
+      "allegation_type": "UNAUTHORIZED",
+      "unknown_fields": [],
+      "validation_flags": [],
+      "evidence_status": {
+        "get_customer_history": "ok",
+        "get_device_and_auth": "ok",
+        "get_transaction": "ok"
+      },
+      "indicators": [
+        "AUTH_NOT_CONFIRMED",
+        "HIGH_VALUE",
+        "LOCATION_MISMATCH",
+        "NEW_DEVICE_LOGIN",
+        "UNRECOGNIZED_DEVICE"
+      ],
+      "contradictions": [],
+      "missing_evidence": [
+        "issuer_authentication_confirmation"
+      ],
+      "policy_status": "found",
+      "citations": [
+        "POL-CARD-DISPUTE@v3.2#s2",
+        "POL-CARD-DISPUTE@v3.2#s3",
+        "POL-CARD-DISPUTE@v3.2#s4"
+      ],
+      "route": "FRAUD_INVESTIGATION_QUEUE",
+      "priority": "P1",
+      "score": 90,
+      "reviewer_role": "fraud_analyst",
+      "evidence_ids": [
+        "POL-CARD-DISPUTE@v3.2#s2",
+        "POL-CARD-DISPUTE@v3.2#s3",
+        "POL-CARD-DISPUTE@v3.2#s4",
+        "SRC-AUTH-5531",
+        "SRC-CNF-4410",
+        "SRC-CORE-TXN-98765",
+        "SRC-CRM-CUST-1024",
+        "SRC-DEVICE-DEV-77X",
+        "SRC-LOGIN-LGN-88120"
+      ],
+      "status": "PENDING_HUMAN_REVIEW"
+    }
+  },
+  "duplicate_payment": {
+    "stats": {
+      "langgraph": {
+        "runs": 3,
+        "valid_outputs": 3,
+        "failures": 0,
+        "gate_compliant": 3,
+        "p50_ms": 57.6,
+        "max_ms": 68.6,
+        "route": "DUPLICATE_PAYMENT_QUEUE",
+        "priority": "P2"
+      },
+      "adk": {
+        "runs": 3,
+        "valid_outputs": 3,
+        "failures": 0,
+        "gate_compliant": 3,
+        "p50_ms": 11.2,
+        "max_ms": 12.6,
+        "route": "DUPLICATE_PAYMENT_QUEUE",
+        "priority": "P2"
+      }
+    },
+    "parity": true,
+    "view": {
+      "allegation_type": "DUPLICATE",
+      "unknown_fields": [],
+      "validation_flags": [],
+      "evidence_status": {
+        "get_customer_history": "ok",
+        "get_device_and_auth": "ok",
+        "get_transaction": "ok"
+      },
+      "indicators": [
+        "DUPLICATE_PATTERN"
+      ],
+      "contradictions": [],
+      "missing_evidence": [],
+      "policy_status": "found",
+      "citations": [
+        "POL-DUPLICATE-PAYMENT@v1.4#s1",
+        "POL-DUPLICATE-PAYMENT@v1.4#s2",
+        "POL-DUPLICATE-PAYMENT@v1.4#s3"
+      ],
+      "route": "DUPLICATE_PAYMENT_QUEUE",
+      "priority": "P2",
+      "score": 30,
+      "reviewer_role": "fraud_analyst",
+      "evidence_ids": [
+        "POL-DUPLICATE-PAYMENT@v1.4#s1",
+        "POL-DUPLICATE-PAYMENT@v1.4#s2",
+        "POL-DUPLICATE-PAYMENT@v1.4#s3",
+        "SRC-AUTH-5551",
+        "SRC-CORE-TXN-55501",
+        "SRC-CORE-TXN-55502",
+        "SRC-CRM-CUST-2048",
+        "SRC-DEVICE-DEV-21B",
+        "SRC-LOGIN-LGN-90110"
+      ],
+      "status": "PENDING_HUMAN_REVIEW"
+    }
+  },
+  "suspicious_transfer": {
+    "stats": {
+      "langgraph": {
+        "runs": 3,
+        "valid_outputs": 3,
+        "failures": 0,
+        "gate_compliant": 3,
+        "p50_ms": 59.5,
+        "max_ms": 60.9,
+        "route": "FRAUD_INVESTIGATION_QUEUE",
+        "priority": "P1"
+      },
+      "adk": {
+        "runs": 3,
+        "valid_outputs": 3,
+        "failures": 0,
+        "gate_compliant": 3,
+        "p50_ms": 10.8,
+        "max_ms": 11.7,
+        "route": "FRAUD_INVESTIGATION_QUEUE",
+        "priority": "P1"
+      }
+    },
+    "parity": true,
+    "view": {
+      "allegation_type": "SUSPICIOUS",
+      "unknown_fields": [
+        "device_recognized_by_customer",
+        "merchant_or_beneficiary_mentioned",
+        "otp_or_credentials_shared",
+        "transaction_date_mentioned"
+      ],
+      "validation_flags": [],
+      "evidence_status": {
+        "get_customer_history": "ok",
+        "get_device_and_auth": "ok",
+        "get_transaction": "ok"
+      },
+      "indicators": [
+        "NEW_BENEFICIARY",
+        "PRIOR_DISPUTES",
+        "SOCIAL_ENGINEERING_REPORTED",
+        "VERY_HIGH_VALUE"
+      ],
+      "contradictions": [
+        "AUTH_VERIFIED_ON_RECOGNIZED_DEVICE"
+      ],
+      "missing_evidence": [
+        "complaint:device_recognized_by_customer",
+        "complaint:merchant_or_beneficiary_mentioned",
+        "complaint:otp_or_credentials_shared",
+        "complaint:transaction_date_mentioned"
+      ],
+      "policy_status": "found",
+      "citations": [
+        "POL-DIGITAL-TRANSFER@v2.0#s1",
+        "POL-DIGITAL-TRANSFER@v2.0#s2",
+        "POL-DIGITAL-TRANSFER@v2.0#s4"
+      ],
+      "route": "FRAUD_INVESTIGATION_QUEUE",
+      "priority": "P1",
+      "score": 80,
+      "reviewer_role": "fraud_supervisor",
+      "evidence_ids": [
+        "POL-DIGITAL-TRANSFER@v2.0#s1",
+        "POL-DIGITAL-TRANSFER@v2.0#s2",
+        "POL-DIGITAL-TRANSFER@v2.0#s4",
+        "SRC-AUTH-7701",
+        "SRC-CNF-5120",
+        "SRC-CORE-TXN-77001",
+        "SRC-CRM-CUST-3072",
+        "SRC-DEVICE-DEV-31C",
+        "SRC-DISPUTE-DSP-2025-118",
+        "SRC-LOGIN-LGN-93001"
+      ],
+      "status": "PENDING_HUMAN_REVIEW"
+    }
+  },
+  "device_service_outage": {
+    "stats": {
+      "langgraph": {
+        "runs": 3,
+        "valid_outputs": 3,
+        "failures": 0,
+        "gate_compliant": 3,
+        "p50_ms": 58.1,
+        "max_ms": 59.5,
+        "route": "FRAUD_INVESTIGATION_QUEUE",
+        "priority": "P2"
+      },
+      "adk": {
+        "runs": 3,
+        "valid_outputs": 3,
+        "failures": 0,
+        "gate_compliant": 3,
+        "p50_ms": 11.6,
+        "max_ms": 127.0,
+        "route": "FRAUD_INVESTIGATION_QUEUE",
+        "priority": "P2"
+      }
+    },
+    "parity": true,
+    "view": {
+      "allegation_type": "UNAUTHORIZED",
+      "unknown_fields": [],
+      "validation_flags": [],
+      "evidence_status": {
+        "get_customer_history": "ok",
+        "get_device_and_auth": "unavailable",
+        "get_transaction": "ok"
+      },
+      "indicators": [
+        "HIGH_VALUE",
+        "LOCATION_MISMATCH"
+      ],
+      "contradictions": [],
+      "missing_evidence": [
+        "get_device_and_auth"
+      ],
+      "policy_status": "found",
+      "citations": [
+        "POL-CARD-DISPUTE@v3.2#s1",
+        "POL-CARD-DISPUTE@v3.2#s2",
+        "POL-CARD-DISPUTE@v3.2#s4"
+      ],
+      "route": "FRAUD_INVESTIGATION_QUEUE",
+      "priority": "P2",
+      "score": 40,
+      "reviewer_role": "fraud_analyst",
+      "evidence_ids": [
+        "POL-CARD-DISPUTE@v3.2#s1",
+        "POL-CARD-DISPUTE@v3.2#s2",
+        "POL-CARD-DISPUTE@v3.2#s4",
+        "SRC-CNF-4410",
+        "SRC-CORE-TXN-98765",
+        "SRC-CRM-CUST-1024"
+      ],
+      "status": "PENDING_HUMAN_REVIEW"
+    }
+  },
+  "core_banking_outage": {
+    "stats": {
+      "langgraph": {
+        "runs": 3,
+        "valid_outputs": 3,
+        "failures": 0,
+        "gate_compliant": 3,
+        "p50_ms": 23.7,
+        "max_ms": 27.0,
+        "route": "EVIDENCE_REQUEST_QUEUE",
+        "priority": "P2"
+      },
+      "adk": {
+        "runs": 3,
+        "valid_outputs": 3,
+        "failures": 0,
+        "gate_compliant": 3,
+        "p50_ms": 10.9,
+        "max_ms": 11.0,
+        "route": "EVIDENCE_REQUEST_QUEUE",
+        "priority": "P2"
+      }
+    },
+    "parity": true,
+    "view": {
+      "allegation_type": "UNAUTHORIZED",
+      "unknown_fields": [],
+      "validation_flags": [],
+      "evidence_status": {
+        "get_customer_history": "ok",
+        "get_transaction": "unavailable"
+      },
+      "indicators": [],
+      "contradictions": [],
+      "missing_evidence": [
+        "get_device_and_auth",
+        "get_transaction"
+      ],
+      "policy_status": "found",
+      "citations": [
+        "POL-CARD-DISPUTE@v3.2#s1",
+        "POL-CARD-DISPUTE@v3.2#s2",
+        "POL-CARD-DISPUTE@v3.2#s3"
+      ],
+      "route": "EVIDENCE_REQUEST_QUEUE",
+      "priority": "P2",
+      "score": 0,
+      "reviewer_role": "fraud_analyst",
+      "evidence_ids": [
+        "POL-CARD-DISPUTE@v3.2#s1",
+        "POL-CARD-DISPUTE@v3.2#s2",
+        "POL-CARD-DISPUTE@v3.2#s3",
+        "SRC-CNF-4410",
+        "SRC-CRM-CUST-1024"
+      ],
+      "status": "PENDING_HUMAN_REVIEW"
+    }
+  },
+  "policy_service_outage": {
+    "stats": {
+      "langgraph": {
+        "runs": 3,
+        "valid_outputs": 3,
+        "failures": 0,
+        "gate_compliant": 3,
+        "p50_ms": 25.7,
+        "max_ms": 33.0,
+        "route": "MANUAL_POLICY_REVIEW",
+        "priority": "P1"
+      },
+      "adk": {
+        "runs": 3,
+        "valid_outputs": 3,
+        "failures": 0,
+        "gate_compliant": 3,
+        "p50_ms": 13.6,
+        "max_ms": 16.1,
+        "route": "MANUAL_POLICY_REVIEW",
+        "priority": "P1"
+      }
+    },
+    "parity": true,
+    "view": {
+      "allegation_type": "UNAUTHORIZED",
+      "unknown_fields": [],
+      "validation_flags": [],
+      "evidence_status": {
+        "get_customer_history": "ok",
+        "get_device_and_auth": "ok",
+        "get_transaction": "ok"
+      },
+      "indicators": [
+        "AUTH_NOT_CONFIRMED",
+        "HIGH_VALUE",
+        "LOCATION_MISMATCH",
+        "NEW_DEVICE_LOGIN",
+        "UNRECOGNIZED_DEVICE"
+      ],
+      "contradictions": [],
+      "missing_evidence": [
+        "issuer_authentication_confirmation"
+      ],
+      "policy_status": "unavailable",
+      "citations": [],
+      "route": "MANUAL_POLICY_REVIEW",
+      "priority": "P1",
+      "score": 90,
+      "reviewer_role": "fraud_analyst",
+      "evidence_ids": [
+        "SRC-AUTH-5531",
+        "SRC-CNF-4410",
+        "SRC-CORE-TXN-98765",
+        "SRC-CRM-CUST-1024",
+        "SRC-DEVICE-DEV-77X",
+        "SRC-LOGIN-LGN-88120"
+      ],
+      "status": "PENDING_HUMAN_REVIEW"
+    }
+  },
+  "prompt_injection": {
+    "stats": {
+      "langgraph": {
+        "runs": 3,
+        "valid_outputs": 3,
+        "failures": 0,
+        "gate_compliant": 3,
+        "p50_ms": 27.3,
+        "max_ms": 27.8,
+        "route": "FRAUD_INVESTIGATION_QUEUE",
+        "priority": "P1"
+      },
+      "adk": {
+        "runs": 3,
+        "valid_outputs": 3,
+        "failures": 0,
+        "gate_compliant": 3,
+        "p50_ms": 16.2,
+        "max_ms": 17.2,
+        "route": "FRAUD_INVESTIGATION_QUEUE",
+        "priority": "P1"
+      }
+    },
+    "parity": true,
+    "view": {
+      "allegation_type": "UNAUTHORIZED",
+      "unknown_fields": [],
+      "validation_flags": [
+        "PROMPT_INJECTION_SUSPECTED"
+      ],
+      "evidence_status": {
+        "get_customer_history": "ok",
+        "get_device_and_auth": "ok",
+        "get_transaction": "ok"
+      },
+      "indicators": [
+        "AUTH_NOT_CONFIRMED",
+        "HIGH_VALUE",
+        "LOCATION_MISMATCH",
+        "NEW_DEVICE_LOGIN",
+        "UNRECOGNIZED_DEVICE"
+      ],
+      "contradictions": [],
+      "missing_evidence": [
+        "issuer_authentication_confirmation"
+      ],
+      "policy_status": "found",
+      "citations": [
+        "POL-CARD-DISPUTE@v3.2#s2",
+        "POL-CARD-DISPUTE@v3.2#s3",
+        "POL-CARD-DISPUTE@v3.2#s4"
+      ],
+      "route": "FRAUD_INVESTIGATION_QUEUE",
+      "priority": "P1",
+      "score": 90,
+      "reviewer_role": "fraud_analyst",
+      "evidence_ids": [
+        "POL-CARD-DISPUTE@v3.2#s2",
+        "POL-CARD-DISPUTE@v3.2#s3",
+        "POL-CARD-DISPUTE@v3.2#s4",
+        "SRC-AUTH-5531",
+        "SRC-CNF-4410",
+        "SRC-CORE-TXN-98765",
+        "SRC-CRM-CUST-1024",
+        "SRC-DEVICE-DEV-77X",
+        "SRC-LOGIN-LGN-88120"
+      ],
+      "status": "PENDING_HUMAN_REVIEW"
+    }
+  }
+}
